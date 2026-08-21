@@ -1,6 +1,13 @@
-from 01_PLANETARY_AI_CORE.models import ActionClass, Observation
-from 01_PLANETARY_AI_CORE.agent import PlanetaryIntelligenceAgent
-from 01_PLANETARY_AI_CORE.safety import SafetyBoundary
+import importlib
+
+models = importlib.import_module("01_PLANETARY_AI_CORE.models")
+agent_module = importlib.import_module("01_PLANETARY_AI_CORE.agent")
+safety_module = importlib.import_module("01_PLANETARY_AI_CORE.safety")
+
+ActionClass = models.ActionClass
+Observation = models.Observation
+PlanetaryIntelligenceAgent = agent_module.PlanetaryIntelligenceAgent
+SafetyBoundary = safety_module.SafetyBoundary
 
 
 def test_agent_produces_advisory_recommendation():
